@@ -1,0 +1,112 @@
+{
+  "name": "Rust Development Environment",
+  "dockerfile": "Dockerfile",
+  "context": "..",
+
+  "features": {
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "latest",
+      "profile": "default"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "serayuzgur.crates",
+        "ms-vscode.vscode-toml",
+        "ms-vscode.test-adapter-converter",
+        "hbenl.vscode-test-explorer",
+        "ms-vscode.vscode-json",
+        "ms-vscode.vscode-yaml",
+        "redhat.vscode-yaml",
+        "ms-vscode.makefile-tools",
+        "GitHub.copilot",
+        "ms-vscode.vscode-github-actions",
+        "GitHub.vscode-pull-request-github",
+        "ms-vscode.vscode-docker",
+        "ms-vscode.vscode-kubernetes-tools",
+        "bierner.markdown-preview-github-styles",
+        "ms-vscode.vscode-markdown-notebook",
+        "streetsidesoftware.code-spell-checker",
+        "gruntfuggly.todo-tree",
+        "ms-vscode.vscode-terminal-here",
+        "foxgis.vscode-shell"
+      ],
+      "settings": {
+        "rust-analyzer.checkOnSave.command": "clippy",
+        "rust-analyzer.checkOnSave.extraArgs": ["--", "-W", "clippy::pedantic"],
+        "rust-analyzer.cargo.features": "all",
+        "rust-analyzer.cargo.allTargets": true,
+        "rust-analyzer.showUnlinkedFileNotification": false,
+        "rust-analyzer.procMacro.enable": true,
+        "rust-analyzer.cargo.extraArgs": ["--workspace"],
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll": "explicit",
+          "source.organizeImports": "explicit"
+        },
+        "editor.rulers": [100],
+        "editor.wordWrap": "on",
+        "editor.minimap.enabled": false,
+        "files.associations": {
+          "Cargo.toml": "toml",
+          "*.rs": "rust"
+        },
+        "files.exclude": {
+          "**/target": true,
+          "**/.git": true,
+          "**/.DS_Store": true,
+          "**/node_modules": true
+        },
+        "search.exclude": {
+          "**/target": true,
+          "**/node_modules": true,
+          "**/Cargo.lock": true
+        },
+        "terminal.integrated.shell.linux": "/bin/bash",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "git.autofetch": true,
+        "git.confirmSync": false,
+        "security.workspace.trust.enabled": true
+      }
+    }
+  },
+
+  "forwardPorts": [
+    3000,
+    8000,
+    8080,
+    9000,
+    5432,
+    6379,
+    27017
+  ],
+
+  "postCreateCommand": "./.devcontainer/post-create.sh",
+
+  "remoteUser": "vscode",
+
+  "mounts": [
+    "source=${localWorkspaceFolder}/.git,target=/workspace/.git,type=bind,consistency=cached",
+    "source=${localWorkspaceFolder}/.vscode/settings.json,target=/home/vscode/.vscode-server/data/Machine/settings.json,type=bind,consistency=cached"
+  ],
+
+  "containerEnv": {
+    "RUST_BACKTRACE": "1",
+    "RUST_LOG": "info",
+    "CARGO_HOME": "/usr/local/cargo",
+    "PATH": "/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  },
+
+  "shutdownAction": "stopContainer",
+
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+}

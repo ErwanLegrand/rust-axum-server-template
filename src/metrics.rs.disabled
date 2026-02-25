@@ -1,0 +1,60 @@
+use metrics::{describe_counter, describe_histogram};
+use metrics_exporter_prometheus::{PrometheusBuilder, PrometheusHandle};
+use std::time::Instant;
+
+#[derive(Clone)]
+pub struct Metrics {
+    handle: PrometheusHandle,
+}
+
+#[derive(Clone)]
+pub struct RequestMetrics<'a> {
+    start: Instant,
+    method: &'a str,
+    path: &'a str,
+}
+
+impl<'a> RequestMetrics<'a> {
+    pub fn new(method: &'a str, path: &'a str) -> Self {
+        Self {
+            start: Instant::now(),
+            method,
+            path,
+        }
+    }
+
+    pub fn record_success(self) {
+        let duration = self.start.elapsed().as_secs_f64();
+        metrics::counter!("http_requests_total", "method" => self.method, "path" => self.path, "status" => "200").increment(1);
+        metrics::histogram!("http_request_duration_seconds", "method" => self.method, "path" => self.path).record(duration);
+    }
+
+    pub fn record_error(self, status: u16) {
+        let duration = self.start.elapsed().as_secs_f64();
+        let status_str = status.to_string();
+        metrics::counter!("http_requests_total", "method" => self.method, "path" => self.path, "status" => status_str.as_str()).increment(1);
+        metrics::counter!("http_requests_errors_total", "method" => self.method, "path" => self.path, "status" => status_str.as_str()).increment(1);
+        metrics::histogram!("http_request_duration_seconds", "method" => self.method, "path" => self.path).record(duration);
+    }
+}
+
+impl Metrics {
+    pub fn new() -> Self {
+        let builder = PrometheusBuilder::new();
+        let handle = builder.install_recorder().unwrap();
+
+        // Register custom metrics
+        describe_counter!("http_requests_total", "Total number of HTTP requests");
+        describe_histogram!(
+            "http_request_duration_seconds",
+            "HTTP request duration in seconds"
+        );
+        describe_counter!("http_requests_errors_total", "Total number of HTTP request errors");
+
+        Self { handle }
+    }
+
+    pub fn gather(&self) -> Result<String, Box<dyn std::error::Error + Send + Sync>> {
+        Ok(self.handle.render())
+    }
+}

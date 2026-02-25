@@ -1,0 +1,27 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition.workspace = true
+description = "Development task runner for Rust projects"
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish = false
+
+[dependencies]
+# CLI framework
+clap.workspace = true
+
+# Error handling
+anyhow.workspace = true
+tracing-subscriber.workspace = true
+
+# Process management
+duct.workspace = true
+
+[dev-dependencies]
+# Testing utilities
+assert_cmd = "2.1"
+predicates = "3.1"

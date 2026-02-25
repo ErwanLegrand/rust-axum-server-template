@@ -1,0 +1,28 @@
+{
+  "recommendations": [
+    "rust-lang.rust-analyzer",
+    "serayuzgur.crates",
+    "ms-vscode.vscode-toml",
+    "ms-vscode.test-adapter-converter",
+    "hbenl.vscode-test-explorer",
+    "ms-vscode.vscode-json",
+    "ms-vscode.vscode-yaml",
+    "redhat.vscode-yaml",
+    "ms-vscode.makefile-tools",
+    "GitHub.copilot",
+    "ms-vscode.vscode-github-actions",
+    "GitHub.vscode-pull-request-github",
+    "ms-vscode.vscode-docker",
+    "ms-vscode.vscode-kubernetes-tools",
+    "bierner.markdown-preview-github-styles",
+    "ms-vscode.vscode-markdown-notebook",
+    "streetsidesoftware.code-spell-checker",
+    "gruntfuggly.todo-tree",
+    "ms-vscode.vscode-terminal-here",
+    "foxgis.vscode-shell"
+  ],
+  "unwantedRecommendations": [
+    "ms-vscode.cpptools",
+    "ms-vscode.cpptools-extension-pack"
+  ]
+}
