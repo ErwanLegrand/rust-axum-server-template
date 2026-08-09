@@ -241,5 +241,5 @@ This template follows security best practices:
 - Regular security audits
 - No secrets in code
 
-For security issues, please email security@erwan.legrand.pm.me
+For security issues, please email security@erwanlegrand.com
 >>>>>>> d4ccb68 (Initial release)
